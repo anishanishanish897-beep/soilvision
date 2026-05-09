@@ -1,0 +1,6 @@
+{
+  "name": "AgroWise",
+  "description": "Smart agricultural advisor that provides crop recommendations and fertilizer suggestions based on soil NPK, pH, and moisture levels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

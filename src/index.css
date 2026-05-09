@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-primary: #10B981; /* Emerald 500 */
+  --color-brand-secondary: #064E3B; /* Emerald 900 */
+  --color-surface-bg: #F8FAFC; /* Slate 50 */
+  --color-surface-card: #FFFFFF;
+  --color-text-main: #0F172A; /* Slate 900 */
+  --color-text-muted: #64748B; /* Slate 500 */
+}
+
+@layer base {
+  body {
+    @apply bg-surface-bg text-text-main font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/95 border border-slate-200 shadow-md transition-all duration-300;
+  }
+  
+  .glass-card-hover {
+    @apply hover:shadow-2xl hover:shadow-emerald-900/10 hover:-translate-y-1;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-500;
+  }
+
+  .input-field {
+    @apply w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all text-slate-900 font-medium;
+  }
+
+  .shimmer {
+    @apply relative overflow-hidden bg-slate-200;
+  }
+
+  .shimmer::after {
+    @apply absolute inset-0;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer-animation 3s infinite;
+  }
+
+  @keyframes shimmer-animation {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
